@@ -2996,1137 +2996,823 @@
 					"name": "crypto",
 					"item": [
 						{
-							"name": "tax-pnl",
-							"item": [
-								{
-									"name": "Submit Tax P&L Job",
-									"request": {
-										"method": "POST",
-										"header": [
-											{
-												"key": "x-accept-type",
-												"value": "application/xlsx",
-												"description": "Specifies the response format expected from the API. Use application/json for JSON responses or application/xlsx for Excel file downloads.application/xlsx",
-												"type": "text"
-											},
-											{
-												"key": "x-api-key",
-												"value": "{{api_key}}",
-												"description": "Specifies the response format expected from the API. Use application/json for JSON responses or application/xlsx for Excel file downloads.application/xlsx",
-												"type": "text"
-											},
-											{
-												"key": "x-api-version",
-												"value": "{{version}}",
-												"description": "Indicates the version of the API you want to use. Ensures backward-compatible behavior.",
-												"type": "text"
-											},
-											{
-												"key": "Authorization",
-												"value": "{{access_token}}",
-												"description": "Bearer token for user-level authorization. Typically passed as Bearer {{access_token}}.",
-												"type": "text"
-											}
-										],
-										"url": {
-											"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?report=tradewise&from=0&to=1695024009000",
-											"host": [
-												"{{sandbox_host}}"
-											],
-											"path": [
-												"it",
-												"calculator",
-												"crypto",
-												"tax-pnl"
-											],
-											"query": [
-												{
-													"key": "report",
-													"value": "tradewise",
-													"description": "Specifies the report type to fetch"
-												},
-												{
-													"key": "from",
-													"value": "0",
-													"description": "Start of the date range filter in Unix Epoch timestamp (milliseconds). Settlements from this timestamp onward will be included"
-												},
-												{
-													"key": "to",
-													"value": "1695024009000",
-													"description": "End of the date range filter in Unix Epoch timestamp (milliseconds). Settlements up to this timestamp will be included."
-												}
-											]
-										}
-									},
-									"response": [
-										{
-											"name": "Invalid report",
-											"originalRequest": {
-												"method": "POST",
-												"header": [
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "JWT Authorization token",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Public key required to authorize API access",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "1.0",
-														"type": "text"
-													},
-													{
-														"key": "x-accept-type",
-														"value": "application/json",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?report=tradewize&from=1682945614000&to=1683291214000",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "report",
-															"value": "tradewize"
-														},
-														{
-															"key": "from",
-															"value": "1682945614000"
-														},
-														{
-															"key": "to",
-															"value": "1683291214000"
-														}
-													]
-												}
-											},
-											"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
-											"code": 422,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Content-Type",
-													"value": "application/json",
-													"name": "Content-Type",
-													"description": "",
-													"type": "text"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 422,\n    \"timestamp\": 1619519433924,\n    \"transaction_id\": \"328e459b-5be7-4658-b490-ceee6adbc0a8\",\n    \"message\": \"Invalid report: tradewize\"\n}"
-										},
-										{
-											"name": "Success",
-											"originalRequest": {
-												"method": "POST",
-												"header": [
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "JWT Authorization token",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Public key required to authorize API access",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "1.0",
-														"type": "text"
-													},
-													{
-														"key": "x-accept-type",
-														"value": "application/json",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?report=tradewise&from=1682945614000&to=1683291214000",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "report",
-															"value": "tradewise"
-														},
-														{
-															"key": "from",
-															"value": "1682945614000"
-														},
-														{
-															"key": "to",
-															"value": "1683291214000"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Content-Type",
-													"value": "application/json",
-													"name": "Content-Type",
-													"description": "",
-													"type": "text"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1676979940157,\n    \"transaction_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n    \"data\": {\n        \"@entity\": \"in.co.sandbox.it.calculator.cryto.tax_pnl.job\",\n        \"job_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n        \"report\": \"tradewise\",\n        \"from\": 1682945614000,\n        \"to\": 1683291214000,\n        \"status\": \"created\",\n        \"tradebook_url\": \"https://test-api.sandbox.co.in/it/calculator/in-co-sandbox-it-calculator-crypto-tax-pnl-dev/c01f847c-c42e-4577-9d01-a7208401a922.json\"\n    }\n}"
-										},
-										{
-											"name": "Success",
-											"originalRequest": {
-												"method": "POST",
-												"header": [
-													{
-														"key": "x-accept-type",
-														"value": "application/xlsx",
-														"description": "Specifies the response format expected from the API. Use application/json for JSON responses or application/xlsx for Excel file downloads.application/xlsx",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Specifies the response format expected from the API. Use application/json for JSON responses or application/xlsx for Excel file downloads.application/xlsx",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "{{version}}",
-														"description": "Indicates the version of the API you want to use. Ensures backward-compatible behavior.",
-														"type": "text"
-													},
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "Bearer token for user-level authorization. Typically passed as Bearer {{access_token}}.",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?report=tradewise&from=0&to=1695024009000",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "report",
-															"value": "tradewise",
-															"description": "Specifies the report type to fetch"
-														},
-														{
-															"key": "from",
-															"value": "0",
-															"description": "Start of the date range filter in Unix Epoch timestamp (milliseconds). Settlements from this timestamp onward will be included"
-														},
-														{
-															"key": "to",
-															"value": "1695024009000",
-															"description": "End of the date range filter in Unix Epoch timestamp (milliseconds). Settlements up to this timestamp will be included."
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": null,
-											"header": [
-												{
-													"key": "Date",
-													"value": "Thu, 27 Nov 2025 10:15:56 GMT"
-												},
-												{
-													"key": "Content-Type",
-													"value": "application/json"
-												},
-												{
-													"key": "Content-Length",
-													"value": "1387"
-												},
-												{
-													"key": "Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "x-amzn-RequestId",
-													"value": "e58ef68e-a0a8-4c36-84bc-cdd427bd9757"
-												},
-												{
-													"key": "content-encoding",
-													"value": "gzip"
-												},
-												{
-													"key": "x-amz-apigw-id",
-													"value": "Usqx4ErqhcwFTQQ="
-												},
-												{
-													"key": "X-Amzn-Trace-Id",
-													"value": "Root=1-692824d8-511cce441edcea74554f01ef;Parent=126942d593f5a63b;Sampled=0;Lineage=3:eaf00e97:0"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1764238552410,\n    \"data\": {\n        \"created_at\": 1764238555778,\n        \"@entity\": \"in.co.sandbox.it.calculator.crypto.tax_pnl.job\",\n        \"job_id\": \"fd590001-fae2-49be-8385-c040b5371750\",\n        \"from\": 0,\n        \"to\": 1695024009000,\n        \"algo\": \"fifo\",\n        \"tradebook_url\": \"https://in-co-sandbox-it-calculator-crypto-tax-pnl-dev.s3.ap-south-1.amazonaws.com/fd590001-fae2-49be-8385-c040b5371750.input?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIARB4EOKMVJA2VVLLO%2F20251127%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20251127T101556Z&X-Amz-Expires=86400&X-Amz-Security-Token=IQoJb3JpZ2luX2VjENL%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiAf7qqkIi8nDmnuKKm2u4mtgUnfvrystW1Xb6c%2BFkphhwIhAM3YZSE6POOS4H6MC%2FSPGrlhVcg6PicNkJyB6ZC7gT%2B6KrsDCJv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMMDcyNzU1MzM1OTc4IgxX5avms0mkS%2BtVjVIqjwMz%2BG%2Bae7MMtI4VxaK1jvoYB8KLpT2SErTJl1cXAQC7Iq0bECaInpitwly%2B0wD5F28AwWednD8Gwat2a8e0%2FDTzUhSLFTChpmpc2pdx50i67e%2B4pjxUYj52U4EjWEzVZ2dLHqJtmf0IMRPB9xdBlfvd9yGKNmFVElvdCNhn%2FuX7oWdeJIFEdy1K%2BmNzspSgjC5yO8%2BeefjbO2yZ7Rltf8L10A%2FBYk7ac2N%2B0482jWMWGKIjxXuFrgPY8bpWWguBzr7dlEjKhjHPPrbsLMKu9EJg6SuNivfKV04AVYgq42%2BBKZoo5xDqmOeEqAfYar2KMHIHA6lX9PJEXeTHWt91Ue8rVePm8YbjJ9qk6qXelZFgm37Y1bqDI%2F1T4og5%2Biz8qE4AHGLs4%2Fdx%2FTYe9oiXoQGSm6UzYro8MqoBE7Ws%2BLGsxKZuM09gJuUtg2jUrR3ksKQHn2QTal8PsR%2FQRUxD1ufJph5EKhreZaeRaLoA23lcIfK95eoim%2B%2FMXTZLlWTLZE9bFXnwdCcxIVYkAdQUNlQw2cmgyQY6ngGXDkcIF%2FoCrSvYlTzJPYfkFND9f9arWWHG84PIRbBNcuf8Co5IeTMjicUls8cjnSmbG17QhZRCAtAteYRYoIsdm3469zVIkWoBc44JmFGMpvzlL6nr2sTvn3m7kI0U3XYEImhH%2FydjzQvtaqhokEVJXkxeo4qS7WYa32OCizzuwqZq9e2T0ygkix1zu7gJ%2B8ztNo40xomUDC9vatJPdw%3D%3D&X-Amz-Signature=26b0f3545bfe36f4d7a88b8b485fce7d4b1aced04eda59318b541a795d204664&X-Amz-SignedHeaders=host&x-amz-checksum-crc32=AAAAAA%3D%3D&x-amz-sdk-checksum-algorithm=CRC32&x-id=PutObject\",\n        \"status\": \"created\"\n    },\n    \"transaction_id\": \"e58ef68e-a0a8-4c36-84bc-cdd427bd9757\"\n}"
-										}
-									]
-								},
-								{
-									"name": "Tax P&L Sync",
-									"request": {
-										"method": "POST",
-										"header": [
-											{
-												"key": "x-accept-type",
-												"value": "application/xlsx",
-												"description": "application/json or application/xlsx",
-												"type": "text"
-											},
-											{
-												"key": "x-api-key",
-												"value": "{{api_key}}",
-												"type": "text"
-											},
-											{
-												"key": "x-api-version",
-												"value": "",
-												"type": "text",
-												"disabled": true
-											},
-											{
-												"key": "Authorization",
-												"value": "{{access_token}}",
-												"type": "text"
-											}
-										],
-										"body": {
-											"mode": "raw",
-											"raw": "{\r\n\t\"@entity\": \"workbook\",\r\n    \"name\": \"tradebook_workbook\",\r\n\t\"sheets\": [\r\n\t\t{\r\n\t\t\t\"name\": \"crypto_currency_spot_tradebook_sheet\",\r\n\t\t\t\"@entity\": \"sheet\",\r\n\t\t\t\"blocks\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"name\": \"crypto_currency_spot_tradebook_table\",\r\n\t\t\t\t\t\"@entity\": \"table\",\r\n\t\t\t\t\t\"header\": [\"id\", \"date_epoch\", \"transaction_type\", \"label\", \"received_currency\", \"received_quantity\", \"price\", \"price_currency\", \"price_in_inr\", \"sent_currency\", \"sent_quantity\", \"fee_currency\", \"fee_amount\", \"fee_in_inr\"],\r\n\t\t\t\t\t\"rows\": [\r\n\t\t\t\t\t\t[\"acdcwefew3e1113vcd\", 1682985600000, \"buy\", null, \"BTC\", 8.4567, 265, \"INR\", 2241.0254999999997, null, null, \"INR\", 20, 20],\r\n\t\t\t\t\t\t[\"nknee38ni9cd3defeve\", 1687132800000, \"buy\", null, \"XRP\", 9.0123, 58.68, \"INR\", 528.841764, null, null, \"INR\", 50, 50],\r\n\t\t\t\t\t\t[\"nrezxcetgf2334jk0333d\", 1690416000000, \"sell\", null, null, null, 278.98, \"INR\", 995.3532134000001, \"BTC\", 3.56783, \"INR\", 10.4564, 10.4564],\r\n\t\t\t\t\t\t[\"fwhjceco2trsc344f322e\", 1690934400000, \"buy\", null, \"BTC\", 10.9873, 309.8, \"INR\", 3403.86554, null, null, \"INR\", 288, 288],\r\n\t\t\t\t\t\t[\"fwhjceco2trsc344f322e\", 1690934400000, \"sell\", null, null, null, 75.35, \"INR\", 679.0768049999999, \"XRP\", 6.3544, \"INR\", 145.89, 145.89],\r\n\t\t\t\t\t\t[\"zxc1rtvmk3456hkkve3w\", 1696291200000, \"sell\", null, null, null, 48.49, \"INR\", 65.92700399999998, \"XRP\", 1.3595999999999997, null, null, null],\r\n\t\t\t\t\t\t[\"zxc1rtvmk3456hkkve3w\", 1696291200000, \"sell\", null, null, null, 48.49, \"INR\", 62.954567000000004, \"XRP\", 1.2983, null, null, null],\r\n\t\t\t\t\t\t[\"klop3sdcwf23445dwedc\", 1594684800000, \"buy\", null, \"ETH\", 0.9822, 120.455, \"INR\", 118.31090099999999, null, null, null, null, null],\r\n\t\t\t\t\t\t[\"klop3sdcwf2347d12wxbk\", 1708646400000, \"sell\", null, null, null, 511.698, \"INR\", 233.79481619999999, \"ETH\", 0.4569, null, null, null],\r\n\t\t\t\t\t\t[\"efvdf3vmndvnor349023s\", 1711843200000, \"buy\", null, \"SOL\", 2000, 0.3117, \"INR\", 623.4, null, null, null, null, null],\r\n\t\t\t\t\t\t[\"wg3rg43wfege1dbdg33f\", 1687392000000, \"trade\", null, \"MATIC\", 100, 2.45, \"SOL\", 88.3669, \"SOL\", 245, null, null, null],\r\n\t\t\t\t\t\t[\"gjekbek45vdge32w3fegf\", 1692057600000, \"send\", \"staking\", null, null, null, null, 560.456, \"MATIC\", 50, null, null, null],\r\n\t\t\t\t\t\t[\"egrgrbko4542gfvfg4gv332\", 1693008000000, \"receive\", \"staking_reward\", \"MATIC\", 12.568, null, null, 140.8762, null, null, null, null, null],\r\n\t\t\t\t\t\t[\"efkpfemfpe45efrG3r32f2A\", 1695859200000, \"receive\", \"staking\", \"MATIC\", 50, null, null, 715.255, null, null, null, null, null],\r\n\t\t\t\t\t\t[\"acdcwefew3e1113vcd\", 1682985600000, \"buy\", null, \"USDT\", 350, 84.311, \"INR\", 29508.850000000002, null, null, \"INR\", 20, 20],\r\n\t\t\t\t\t\t[\"nknee38ni9cd3defeve\", 1687132800000, \"sell\", null, null, null, 85.23, \"INR\", 4261.5, \"USDT\", 50, \"INR\", 50, 50],\r\n\t\t\t\t\t\t[\"kyjrtgew45568efeg12ds\", 1687219200000, \"send\", \"margin\", null, null, 84.311, \"INR\", 5901.77, \"USDT\", 70, null, null, null],\r\n\t\t\t\t\t\t[\"hjdj0plsejw3n227890c\", 1687824000000, \"receive\", \"margin\", \"USDT\", 70, 84.311, \"INR\", 5901.77, null, null, null, null, null],\r\n\t\t\t\t\t\t[\"nrezxcetgf2334jk0333d\", 1690416000000, \"receive\", \"margin_gain\", \"USDT\", 40, 85, \"INR\", 3400, null, null, null, null, null],\r\n\t\t\t\t\t\t[\"fwhjceco2trsc344f322e\", 1690934400000, \"send\", \"margin\", \"USDT\", null, 86.55, \"INR\", 13848, \"USDT\", 160, null, null, null],\r\n\t\t\t\t\t\t[\"fwhjceco2trsc344f322e\", 1691020800000, \"sell\", null, null, null, 88, \"INR\", 8800, \"USDT\", 100, \"INR\", 145.89, 145.89],\r\n\t\t\t\t\t\t[\"zxc1rtvmk3456hkkve3w\", 1691020800000, \"send\", \"margin\", null, null, 88.35, \"INR\", 4417.5, \"USDT\", 50, null, null, null],\r\n\t\t\t\t\t\t[\"zxc1rtvmk3456hkkve3w\", 1694131200000, \"receive\", \"margin\", \"USDT\", 160, 86.55, \"INR\", 13848, null, null, null, null, null],\r\n\t\t\t\t\t\t[\"klop3sdcwf23445dwedc\", 1694131200000, \"send\", \"margin_loss\", null, null, 89, \"INR\", 4450, \"USDT\", 50, null, null, null],\r\n\t\t\t\t\t\t[\"klop3sdcwf2347d12wxbk\", 1708646400000, \"sell\", null, null, null, 91.09, \"INR\", 3643.6000000000004, \"USDT\", 40, null, null, null]\r\n\t\t\t\t\t]\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"name\": \"crypto_currency_spot_last_traded_price_list\",\r\n\t\t\t\t\t\"@entity\": \"list\",\r\n\t\t\t\t\t\"items\": [\r\n\t\t\t\t\t\t[\"cryptocurrency_name\", \"last_traded_price\"],\r\n\t\t\t\t\t\t[\"BTC\", 299.785],\r\n\t\t\t\t\t\t[\"USDT\", 95.45],\r\n\t\t\t\t\t\t[\"XRP\", 38.45],\r\n\t\t\t\t\t\t[\"SOL\", 0.0145],\r\n\t\t\t\t\t\t[\"ETH\", 89.566],\r\n\t\t\t\t\t\t[\"MATIC\", 1256.789]\r\n\t\t\t\t\t]\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"name\": \"crypto_currency_future_tradebook_sheet\",\r\n\t\t\t\"@entity\": \"sheet\",\r\n\t\t\t\"blocks\": [\r\n\t\t\t\t{\r\n\t\t\t\t\t\"name\": \"crypto_currency_future_tradebook_table\",\r\n\t\t\t\t\t\"@entity\": \"table\",\r\n\t\t\t\t\t\"header\": [\"id\", \"contract_name\", \"date_epoch\", \"transaction_type\", \"quantity\", \"price\", \"price_currency\", \"price_in_inr\", \"fee_amount\", \"fee_currency\", \"fee_in_inr\"],\r\n\t\t\t\t\t\"rows\": [\r\n\t\t\t\t\t\t[\"addf3434mkvefv456h\", \"BTC-USDT\", 1687219200000, \"buy\", 1, 70, \"USDT\", 5901.77, 1000, \"INR\", 1000],\r\n\t\t\t\t\t\t[\"fege4343gbgee344tg\", \"BTC-USDT\", 1687305600000, \"sell\", 1, 110, \"USDT\", 9350, 400, \"INR\", 400],\r\n\t\t\t\t\t\t[\"fhtyjrg35n788985gff3\", \"ETH-USDT\", 1690934400000, \"buy\", 3, 160, \"USDT\", 14640, 500, \"INR\", 500],\r\n\t\t\t\t\t\t[\"fhtyjrg35n788985gff4\", \"XRP-USDT\", 1691020800000, \"buy\", 2, 65, \"USDT\", 5742.75, 233, \"INR\", 233],\r\n\t\t\t\t\t\t[\"fhtyjrg35n788985gff5\", \"ETH-USDT\", 1694131200000, \"sell\", 3, 110, \"USDT\", 9790, null, null, null]\r\n\t\t\t\t\t]\r\n\t\t\t\t},\r\n\t\t\t\t{\r\n\t\t\t\t\t\"name\": \"crypto_currency_future_last_traded_price_list\",\r\n\t\t\t\t\t\"@entity\": \"list\",\r\n\t\t\t\t\t\"items\": [\r\n\t\t\t\t\t\t[\"contract_name\", \"last_traded_price\"],\r\n\t\t\t\t\t\t[\"BTC-USDT\", 145],\r\n\t\t\t\t\t\t[\"XRP-USDT\", 85]\r\n\t\t\t\t\t]\r\n\t\t\t\t}\r\n\t\t\t]\r\n\t\t}\r\n\t]\r\n}",
-											"options": {
-												"raw": {
-													"language": "json"
-												}
-											}
-										},
-										"url": {
-											"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl/sync?report=tradewise&algo=lifo",
-											"host": [
-												"{{sandbox_host}}"
-											],
-											"path": [
-												"it",
-												"calculator",
-												"crypto",
-												"tax-pnl",
-												"sync"
-											],
-											"query": [
-												{
-													"key": "report",
-													"value": "tradewise"
-												},
-												{
-													"key": "from",
-													"value": "0",
-													"disabled": true
-												},
-												{
-													"key": "to",
-													"value": "1695024009000",
-													"disabled": true
-												},
-												{
-													"key": "algo",
-													"value": "lifo"
-												}
-											]
-										}
-									},
-									"response": [
-										{
-											"name": "Invalid report",
-											"originalRequest": {
-												"method": "POST",
-												"header": [
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "JWT Authorization token",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Public key required to authorize API access",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "1.0",
-														"type": "text"
-													},
-													{
-														"key": "x-accept-type",
-														"value": "application/json",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?report=tradewize&from=1682945614000&to=1683291214000",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "report",
-															"value": "tradewize"
-														},
-														{
-															"key": "from",
-															"value": "1682945614000"
-														},
-														{
-															"key": "to",
-															"value": "1683291214000"
-														}
-													]
-												}
-											},
-											"status": "Unprocessable Entity (WebDAV) (RFC 4918)",
-											"code": 422,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Content-Type",
-													"value": "application/json",
-													"name": "Content-Type",
-													"description": "",
-													"type": "text"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 422,\n    \"timestamp\": 1619519433924,\n    \"transaction_id\": \"328e459b-5be7-4658-b490-ceee6adbc0a8\",\n    \"message\": \"Invalid report: tradewize\"\n}"
-										},
-										{
-											"name": "Success",
-											"originalRequest": {
-												"method": "POST",
-												"header": [
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "JWT Authorization token",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Public key required to authorize API access",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "1.0",
-														"type": "text"
-													},
-													{
-														"key": "x-accept-type",
-														"value": "application/json",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?report=tradewise&from=1682945614000&to=1683291214000",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "report",
-															"value": "tradewise"
-														},
-														{
-															"key": "from",
-															"value": "1682945614000"
-														},
-														{
-															"key": "to",
-															"value": "1683291214000"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Content-Type",
-													"value": "application/json",
-													"name": "Content-Type",
-													"description": "",
-													"type": "text"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1676979940157,\n    \"transaction_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n    \"data\": {\n        \"@entity\": \"in.co.sandbox.it.calculator.cryto.tax_pnl.job\",\n        \"job_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n        \"report\": \"tradewise\",\n        \"from\": 1682945614000,\n        \"to\": 1683291214000,\n        \"status\": \"created\",\n        \"tradebook_url\": \"https://test-api.sandbox.co.in/it/calculator/in-co-sandbox-it-calculator-crypto-tax-pnl-dev/c01f847c-c42e-4577-9d01-a7208401a922.json\"\n    }\n}"
-										}
-									]
-								},
-								{
-									"name": "Poll Tax P&L Job",
-									"request": {
-										"method": "GET",
-										"header": [
-											{
-												"key": "x-accept-type",
-												"value": "application/xlsx",
-												"description": "Specifies the response format expected from the API. Use application/json for JSON responses or application/xlsx for Excel file downloads.application/xlsx",
-												"type": "text"
-											},
-											{
-												"key": "x-api-key",
-												"value": "{{api_key}}",
-												"description": "Your API key used to authenticate and authorize the request.",
-												"type": "text"
-											},
-											{
-												"key": "x-api-version",
-												"value": "{{version}}",
-												"description": "Indicates the version of the API you want to use. Ensures backward-compatible behavior.",
-												"type": "text"
-											},
-											{
-												"key": "Authorization",
-												"value": "{{access_token}}",
-												"description": "Bearer token for user-level authorization. Typically passed as Bearer {{access_token}}.",
-												"type": "text"
-											}
-										],
-										"url": {
-											"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?job_id=1791235a-5075-46f6-a3dc-dbd21ae9278e",
-											"host": [
-												"{{sandbox_host}}"
-											],
-											"path": [
-												"it",
-												"calculator",
-												"crypto",
-												"tax-pnl"
-											],
-											"query": [
-												{
-													"key": "job_id",
-													"value": "1791235a-5075-46f6-a3dc-dbd21ae9278e",
-													"description": "Unique identifier of the job whose processing status you want to fetch. Returned in the response when a tax P&L job is created."
-												}
-											]
-										}
-									},
-									"response": [
-										{
-											"name": "Success",
-											"originalRequest": {
-												"method": "GET",
-												"header": [
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "JWT Authorization token",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Public key required to authorize API access",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "1.0",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?job_id=c01f847c-c42e-4577-9d01-a7208401a922",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "job_id",
-															"value": "c01f847c-c42e-4577-9d01-a7208401a922"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Content-Type",
-													"value": "application/json",
-													"name": "Content-Type",
-													"description": "",
-													"type": "text"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1676979940157,\n    \"transaction_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n    \"data\": {\n        \"@entity\": \"in.co.sandbox.it.calculator.cryto.tax_pnl.job\",\n        \"job_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n        \"report\": \"tradewise\",\n        \"from\": 1682945614000,\n        \"to\": 1683291214000,\n        \"status\": \"succeeded\",\n        \"tax_pnl_workbook_url\": \"https://in-co-sandbox-it-calculator-crypto-tax-pnl-dev.s3.ap-south-1.amazonaws.com/tax_pnl_workbook.json\"\n    }\n}"
-										},
-										{
-											"name": "Queued",
-											"originalRequest": {
-												"method": "GET",
-												"header": [
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "JWT Authorization token",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Public key required to authorize API access",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "1.0",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?job_id=2aa54d2b-68f6-4871-866a-4eba957a8672",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "job_id",
-															"value": "2aa54d2b-68f6-4871-866a-4eba957a8672"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Content-Type",
-													"value": "application/json",
-													"name": "Content-Type",
-													"description": "",
-													"type": "text"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1676979940157,\n    \"transaction_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n    \"data\": {\n        \"@entity\": \"in.co.sandbox.it.calculator.cryto.tax_pnl.job\",\n        \"job_id\": \"2aa54d2b-68f6-4871-866a-4eba957a8672\",\n        \"report\": \"tradewise\",\n        \"from\": 1682945614000,\n        \"to\": 1683291214000,\n        \"status\": \"queued\"\n    }\n}"
-										},
-										{
-											"name": "Failed",
-											"originalRequest": {
-												"method": "GET",
-												"header": [
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "JWT Authorization token",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Public key required to authorize API access",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "1.0",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?job_id=6e8d1908-c062-4846-a811-8f73054acd65",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "job_id",
-															"value": "6e8d1908-c062-4846-a811-8f73054acd65"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Content-Type",
-													"value": "application/json",
-													"name": "Content-Type",
-													"description": "",
-													"type": "text"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1665427380314,\n    \"transaction_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n    \"data\": {\n        \"@entity\": \"in.co.sandbox.it.calculator.cryto.tax_pnl.job\",\n        \"job_id\": \"6e8d1908-c062-4846-a811-8f73054acd65\",\n        \"report\": \"tradewise\",\n        \"from\": 1682945614000,\n        \"to\": 1683291214000,\n        \"status\": \"failed\",\n        \"message\": \"Sell quantity is more than buy quantity for : MATIC\"\n    }\n}"
-										},
-										{
-											"name": "Data not found",
-											"originalRequest": {
-												"method": "GET",
-												"header": [
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"description": "JWT Authorization token",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"description": "Public key required to authorize API access",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "1.0",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?job_id=7baed565-4dc2-46a1-89c2-be35a0a38081",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "job_id",
-															"value": "7baed565-4dc2-46a1-89c2-be35a0a38081"
-														}
-													]
-												}
-											},
-											"code": 521,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Content-Type",
-													"value": "application/json",
-													"name": "Content-Type",
-													"description": "",
-													"type": "text"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 521,\n    \"timestamp\": 1672226687297,\n    \"transaction_id\": \"a4d95225-1802-475b-a990-e57af523ea6e\",\n    \"message\": \"Data not found: 7baed565-4dc2-46a1-89c2-be35a0a38081\"\n}"
-										},
-										{
-											"name": "Crypto Futures",
-											"originalRequest": {
-												"method": "GET",
-												"header": [
-													{
-														"key": "x-accept-type",
-														"value": "application/xlsx",
-														"description": "application/json or application/xlsx",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "{{version}}",
-														"type": "text"
-													},
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?job_id=b7c37bd2-9c44-42fb-835f-87e292ab0936",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "job_id",
-															"value": "b7c37bd2-9c44-42fb-835f-87e292ab0936"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Date",
-													"value": "Mon, 15 Apr 2024 11:43:04 GMT"
-												},
-												{
-													"key": "Content-Type",
-													"value": "application/json"
-												},
-												{
-													"key": "Content-Length",
-													"value": "1824"
-												},
-												{
-													"key": "Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "x-amzn-RequestId",
-													"value": "533dac5f-5294-452f-9e73-5d0b9fc31263"
-												},
-												{
-													"key": "x-amzn-Remapped-x-amzn-RequestId",
-													"value": "cbc5d76f-d139-49ca-9cdf-2ae7d791b4b8"
-												},
-												{
-													"key": "access-control-allow-origin",
-													"value": "*"
-												},
-												{
-													"key": "access-control-allow-headers",
-													"value": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Api-Version,X-Amz-Security-Token"
-												},
-												{
-													"key": "x-amzn-Remapped-Content-Length",
-													"value": "1824"
-												},
-												{
-													"key": "x-amzn-Remapped-Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "x-amz-apigw-id",
-													"value": "WQ_fYHTGBcwFXyA="
-												},
-												{
-													"key": "X-Requested-With",
-													"value": "*"
-												},
-												{
-													"key": "X-Amzn-Trace-Id",
-													"value": "Root=1-661d12c8-4258f6ad66e26e472c9b5a69;Parent=65b5c03be485afd5;Sampled=0;lineage=9924e596:0"
-												},
-												{
-													"key": "x-amzn-Remapped-Date",
-													"value": "Mon, 15 Apr 2024 11:43:04 GMT"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1713181384514,\n    \"transaction_id\": \"cbc5d76f-d139-49ca-9cdf-2ae7d791b4b8\",\n    \"data\": {\n        \"created_at\": 1713181251463,\n        \"@entity\": \"in.co.sandbox.it.calculator.crypto.tax_pnl.job\",\n        \"job_id\": \"b7c37bd2-9c44-42fb-835f-87e292ab0936\",\n        \"from\": 0,\n        \"to\": 1695024009000,\n        \"tax_pnl_workbook_url\": \"https://in-co-sandbox-it-calculator-crypto-tax-pnl-dev.s3.ap-south-1.amazonaws.com/b7c37bd2-9c44-42fb-835f-87e292ab0936.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIARB4EOKMVJA6N4I6S%2F20240415%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20240415T114304Z&X-Amz-Expires=86400&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEGwaCmFwLXNvdXRoLTEiSDBGAiEAo4lvy5Tm96QnuXUVJQxDa85ssm2gDWtIoz0eYLx86GwCIQDbLHQZe8bOpUWcTkuWQXY4751fIEETxH1RykE3CYveQSq7Awil%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDA3Mjc1NTMzNTk3OCIMCpzbgnU%2FzXzJnFWtKo8DTFo%2ByA71iJYuSP%2FuYP3BAeJ%2Bhw6iPmxuw5QYajUFFNDcadl0n0vWDummM8o3754KFdKprdD6Wf3A%2BGc4IvQSlv6TDFZWc5djzHcSxo2DKtEQ4RlGtO5wM8MB2ohYi1x%2BS7YqOenGxSdPdEeH%2FldCOI8RLIzr2W3Vkdun%2F1wmgJrefEu%2BuiYCrS1l%2B7rYgceK13yzDoF70ZuFjYFXbRCaf6m2pezrV1FDYyRVTKBL9SI9DS%2FWgNtqT6%2BZx26N17qCtOox3q%2BkZqxsr2ndLSNx%2FJONN4hrdb069gQozsLipdC%2BU2jTQwKLs6gkv4BJ7%2BexdA1bcTBY64vkGt5A%2Fv9InciJVrFSTrPgHFW4jZKRG4g%2FK70iWY9LkPVAPeyY5Ix5FezyMCyGLF%2FWUchJD91myBV9jYrtJrlpU7c2TnPEI049BRhaSVZZHWwbW1tcT%2B8gu34ug1W6E%2FqcmF%2F%2BWY0J3ntsYZgDfxDVMrE6%2Ba%2Be5tZgcLHcjdTtIeaQn%2B4skHRxKeguTTEG8ntT3gL5BoxrMMGk9LAGOp0BNb7qGcwjIQ2o3t9r0XMrriC3S%2BNDU%2BDVsQ1hYdUVOVj8TQ5nctBMlBXu6YICzAEtf5GzUOXcRqhHxoHZBzKvK%2F%2B5%2Fy%2Bp5q6ZkatMQ3NZWIJ9haSV2X6r80RivYxxXIx1okuDkJ1rm%2FojU7jowAR0yHGb0XvR31UELrJAn7b7YLRWmb6adjOBFWoVl69GuyEsottaSZWs%2BkHh7Ui9Dw%3D%3D&X-Amz-Signature=43b0032d9f94aeed0a2df2c67f52a19f0747cc06ab13bbe7e09d33b985963e25&X-Amz-SignedHeaders=host&x-id=GetObject\",\n        \"status\": \"succeeded\"\n    }\n}"
-										},
-										{
-											"name": "Spot Buy/Sell",
-											"originalRequest": {
-												"method": "GET",
-												"header": [
-													{
-														"key": "x-accept-type",
-														"value": "application/xlsx",
-														"description": "application/json or application/xlsx",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "{{version}}",
-														"type": "text"
-													},
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?job_id=597c9587-ae3d-462f-8d27-e2e33a01facc",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "job_id",
-															"value": "597c9587-ae3d-462f-8d27-e2e33a01facc"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Date",
-													"value": "Mon, 15 Apr 2024 12:00:10 GMT"
-												},
-												{
-													"key": "Content-Type",
-													"value": "application/json"
-												},
-												{
-													"key": "Content-Length",
-													"value": "1814"
-												},
-												{
-													"key": "Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "x-amzn-RequestId",
-													"value": "38426ad3-00fd-4ec9-b630-419151129507"
-												},
-												{
-													"key": "x-amzn-Remapped-x-amzn-RequestId",
-													"value": "bdd1d80c-204f-4c9e-a656-24d9900988cd"
-												},
-												{
-													"key": "access-control-allow-origin",
-													"value": "*"
-												},
-												{
-													"key": "access-control-allow-headers",
-													"value": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Api-Version,X-Amz-Security-Token"
-												},
-												{
-													"key": "x-amzn-Remapped-Content-Length",
-													"value": "1814"
-												},
-												{
-													"key": "x-amzn-Remapped-Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "x-amz-apigw-id",
-													"value": "WRB_pHDyBcwFXYw="
-												},
-												{
-													"key": "X-Requested-With",
-													"value": "*"
-												},
-												{
-													"key": "X-Amzn-Trace-Id",
-													"value": "Root=1-661d16ca-5bfedb903dd3e6d7122267fc;Parent=0e369863c0ddb915;Sampled=0;lineage=9924e596:0"
-												},
-												{
-													"key": "x-amzn-Remapped-Date",
-													"value": "Mon, 15 Apr 2024 12:00:10 GMT"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1713182410238,\n    \"transaction_id\": \"bdd1d80c-204f-4c9e-a656-24d9900988cd\",\n    \"data\": {\n        \"created_at\": 1713182352797,\n        \"@entity\": \"in.co.sandbox.it.calculator.crypto.tax_pnl.job\",\n        \"job_id\": \"597c9587-ae3d-462f-8d27-e2e33a01facc\",\n        \"from\": 0,\n        \"to\": 1695024009000,\n        \"tax_pnl_workbook_url\": \"https://in-co-sandbox-it-calculator-crypto-tax-pnl-dev.s3.ap-south-1.amazonaws.com/597c9587-ae3d-462f-8d27-e2e33a01facc.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIARB4EOKMVPOAV2DXF%2F20240415%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20240415T120010Z&X-Amz-Expires=86400&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEGwaCmFwLXNvdXRoLTEiRzBFAiEAyzbGCmJlxWhaEq4IK9tvN9gM4sVQZYDZmn5lky%2BHn2MCIEyqlmJtr4cer%2F1rJvQaOyirG%2FOd1u7x72iL6baUpF8YKrsDCKX%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMMDcyNzU1MzM1OTc4IgyTGdP8EP0cSkRy5I4qjwN%2B3QxiQsrBQw60dMfML%2BvKm7yqAKy6Hg3sTU7ROnaLAYiXPz6eqQv23bVmfZkXQ2dGSdEK3h4DC7unZCXOdHpdc3ShODhVwoX2KZnBIfhNUAixflQ1PFzwSzGLFSvPfEywFFgSARyH7UKev%2FMBf7pR5RjdVnm7rX3e%2FXFe%2FeAf%2BkuFU7EDHFa1dZy73Y6V%2BV%2FTUNNFdp75bzqNnXfW%2Frj2ZI%2F90lyYHPmHwoqIGyCLxHETd1tO4k%2FUKkD2OY%2BHcrb5QsBwaz2RB3cpqwqvk8W%2BKnqCSFLyzRhDkmZz4Zz3i%2BJBzdD%2FtFkUN4xK8uo2eM2W5yDizrKqYRoAl8kKD4s1fBO49qPhsSCeBcRVDGBCywuxbMcQR7Ow8r%2F4IER223eKdFnxSgjY4CIyE7FmM1btn0bMrneYErtl6DSrnyXd9oPC35D%2BiR91RAz6thOAvBOtJzjACcDpc0qrLap1icVXeeF79Uy9ZMRdWCpy60LuC%2BrZ6C56B0aVWWhQNu4ECSnGx9xzFQOYbgKUD1z%2F8hYwnqz0sAY6ngFk1brQapO4Z48GHaS%2Bprd%2FUbGbBYHslbec31JTIS1Hye%2B3J%2BWeW6EUiRgnyZSBX7EYtzv5W4iaeHwbvUrmfzXif%2BBqPz6FKdiZOt%2Bwy57MYEGNV9ASdbDthjV2VBrVeqx2IIU05UjEPpjRP16xkGaNqja7Cm0aOFGDSVoYQinHKA4dC7ZeG6%2BTN8r0qzYxOcRL9n8BoOlnSf7JB0s2dg%3D%3D&X-Amz-Signature=6d4a50b15e82c5952028044b44aa0a940bf2e256b42a2f12efcbb2ad2850df3f&X-Amz-SignedHeaders=host&x-id=GetObject\",\n        \"status\": \"succeeded\"\n    }\n}"
-										},
-										{
-											"name": "Spot,Futures & Other",
-											"originalRequest": {
-												"method": "GET",
-												"header": [
-													{
-														"key": "x-accept-type",
-														"value": "application/xlsx",
-														"description": "application/json or application/xlsx",
-														"type": "text"
-													},
-													{
-														"key": "x-api-key",
-														"value": "{{api_key}}",
-														"type": "text"
-													},
-													{
-														"key": "x-api-version",
-														"value": "{{version}}",
-														"type": "text"
-													},
-													{
-														"key": "Authorization",
-														"value": "{{access_token}}",
-														"type": "text"
-													}
-												],
-												"url": {
-													"raw": "{{sandbox_host}}/it/calculator/crypto/tax-pnl?job_id=ca3aa495-5218-444b-9cd6-8fe72051abd5",
-													"host": [
-														"{{sandbox_host}}"
-													],
-													"path": [
-														"it",
-														"calculator",
-														"crypto",
-														"tax-pnl"
-													],
-													"query": [
-														{
-															"key": "job_id",
-															"value": "ca3aa495-5218-444b-9cd6-8fe72051abd5"
-														}
-													]
-												}
-											},
-											"status": "OK",
-											"code": 200,
-											"_postman_previewlanguage": "json",
-											"header": [
-												{
-													"key": "Date",
-													"value": "Mon, 15 Apr 2024 12:29:57 GMT"
-												},
-												{
-													"key": "Content-Type",
-													"value": "application/json"
-												},
-												{
-													"key": "Content-Length",
-													"value": "1824"
-												},
-												{
-													"key": "Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "x-amzn-RequestId",
-													"value": "c520d1fe-eab1-4983-8b02-7247d1cf460a"
-												},
-												{
-													"key": "x-amzn-Remapped-x-amzn-RequestId",
-													"value": "8af8d6ec-e333-432c-a022-5df9d625d5b9"
-												},
-												{
-													"key": "access-control-allow-origin",
-													"value": "*"
-												},
-												{
-													"key": "access-control-allow-headers",
-													"value": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Api-Version,X-Amz-Security-Token"
-												},
-												{
-													"key": "x-amzn-Remapped-Content-Length",
-													"value": "1824"
-												},
-												{
-													"key": "x-amzn-Remapped-Connection",
-													"value": "keep-alive"
-												},
-												{
-													"key": "x-amz-apigw-id",
-													"value": "WRGWxGIGhcwFREA="
-												},
-												{
-													"key": "X-Requested-With",
-													"value": "*"
-												},
-												{
-													"key": "X-Amzn-Trace-Id",
-													"value": "Root=1-661d1dc4-16c7444a7059dc932f3cdb48;Parent=2685ef7fc66f6097;Sampled=0;lineage=9924e596:0"
-												},
-												{
-													"key": "x-amzn-Remapped-Date",
-													"value": "Mon, 15 Apr 2024 12:29:57 GMT"
-												}
-											],
-											"cookie": [],
-											"body": "{\n    \"code\": 200,\n    \"timestamp\": 1713184196642,\n    \"transaction_id\": \"8af8d6ec-e333-432c-a022-5df9d625d5b9\",\n    \"data\": {\n        \"created_at\": 1713184129214,\n        \"@entity\": \"in.co.sandbox.it.calculator.crypto.tax_pnl.job\",\n        \"job_id\": \"ca3aa495-5218-444b-9cd6-8fe72051abd5\",\n        \"from\": 0,\n        \"to\": 1695024009000,\n        \"tax_pnl_workbook_url\": \"https://in-co-sandbox-it-calculator-crypto-tax-pnl-dev.s3.ap-south-1.amazonaws.com/ca3aa495-5218-444b-9cd6-8fe72051abd5.xlsx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIARB4EOKMVBH6NMMW5%2F20240415%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20240415T122957Z&X-Amz-Expires=86400&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEGwaCmFwLXNvdXRoLTEiRjBEAiBj6jWUPzRfKPk0EnI6bIt2nYZCwsdSgI6m%2FGrIYJXMZAIgNGjwxNUVxmAEyhVzkp4WiiB%2BaY9pqDvtV3leP5BqItIquwMIpv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAAGgwwNzI3NTUzMzU5NzgiDFbEn%2B0eHI7Nzc8WwSqPA%2FziDc%2FzG1AxtOvm4ut7sL%2B4p6e0JsbZdulY8IaKhaukHLod%2FGsyJNHshNChRz1qC77of1Wri6OaYKbPFlwoWVjxKn9nZZHcbb4XGrBW7X5xWbH1fNLx14WT%2FotesRQO6jurTGhczJX05hyNn%2BFJXqb5gHLkQ%2BQGjmHtYa7QehsYAaLpPmI5%2B%2BVbNKV69pSy8BSGNSqxOuFcZxSB0jPSVQ9FPy1eS0KZqyaRHm6aNwqXxn6c%2FQ90CM8Nwa0QME0WQpia%2FBS28AkejefEHBr6oMjXxs7jfmj2Mtnf084j7HHI4T61FCh9%2B7m0ptVXhtF8vsqztkUnNR5HrxTc3pi9Sqwtw%2F%2BLhx9YNUbzcEG6Pz%2F%2FnSgkxhX69wJcDIR1rt75Eto769mehuuEUfg7BFT%2FmqvtJns3aJmcveRrsXxgAwD1N8yUqhaD%2FXtsj4V38sGNmRB%2FqbTmDc3vE61WWS67jjla49tiohL8r9VNDKMSK76jsy8SxkHqsU77ddVMeNGZ8IBnhiVc6mvzcOn8krChlzD%2BuvSwBjqfAUiIiGRUfwpK%2BTUvcX%2BKDUiJWt8Um6zhVMYrww%2BYUrbl4zoChrpxfKzwP%2FQMaaOnHC4Wg3oEsCicfEb%2BhgAP7scxVZsWx0%2FJ0T%2FRzMVR4l2%2F91RAZ6cqehBFyA37x9BqrF4g6IGkw5GnAWty2B0bUHB3JcOvXDG5NLkDlQHNE8koFt1AQZbqSx%2FlIWFJadocs%2Fr3l7NsdvVG7u%2Bmqc8iEQ%3D%3D&X-Amz-Signature=bd9c829d1bf3ceb2c403e2eb73613f2d021c0bc7c43d2227fc33d6a8a340ea08&X-Amz-SignedHeaders=host&x-id=GetObject\",\n        \"status\": \"succeeded\"\n    }\n}"
-										}
-									]
-								}
-							]
-						}
+        "name": "tax-pnl",
+        "item": [
+          {
+            "name": "Crypto Tax P&L - Submit Job",
+            "description": "Creates a Crypto Tax P&L job. The request has no body.",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "exec": [
+                    "if (pm.response.code === 200) { const data = pm.response.json().data; pm.collectionVariables.set(\"job_id\", data.job_id); pm.collectionVariables.set(\"s3_signed_url\", data.url); }"
+                  ],
+                  "type": "text/javascript",
+                  "packages": {}
+                }
+              }
+            ],
+            "auth": {},
+            "request": {
+              "auth": {
+                "type": "noauth"
+              },
+              "method": "POST",
+              "body": {},
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "{{access_token}}",
+                  "type": "string",
+                  "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                },
+                {
+                  "key": "x-api-key",
+                  "value": "{{api_key}}",
+                  "type": "string",
+                  "description": "Sandbox API key."
+                },
+                {
+                  "key": "x-api-version",
+                  "value": "",
+                  "type": "string",
+                  "disabled": true,
+                  "description": "API version. Optional for this endpoint."
+                },
+                {
+                  "key": "x-accept-type",
+                  "value": "application/json",
+                  "description": "Output format for the completed job: `application/json` or `application/xlsx`. Defaults to `application/json`.",
+                  "type": "string"
+                }
+              ],
+              "url": {
+                "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto?financial_year=FY%202025-26&input=tradebook&output=tradewise_tax_pnl",
+                "path": [
+                  "it",
+                  "calculator",
+                  "tax-pnl",
+                  "crypto"
+                ],
+                "host": [
+                  "{{sandbox_host}}"
+                ],
+                "query": [
+                  {
+                    "key": "financial_year",
+                    "value": "FY 2025-26",
+                    "description": "Financial year for the calculation: `FY 2025-26` or `FY 2026-27`.",
+                    "type": "string"
+                  },
+                  {
+                    "key": "input",
+                    "value": "tradebook",
+                    "description": "Input workbook format. Supported value: `tradebook`.",
+                    "type": "string"
+                  },
+                  {
+                    "key": "output",
+                    "value": "tradewise_tax_pnl",
+                    "description": "Output workbook format. Supported value: `tradewise_tax_pnl`.",
+                    "type": "string"
+                  }
+                ],
+                "variable": []
+              }
+            },
+            "response": [
+              {
+                "name": "Invalid financial year",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Authorization",
+                      "value": "{{access_token}}",
+                      "disabled": false,
+                      "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                    },
+                    {
+                      "key": "x-api-key",
+                      "value": "{{api_key}}",
+                      "disabled": false,
+                      "description": "Sandbox API key."
+                    },
+                    {
+                      "key": "x-accept-type",
+                      "value": "application/json",
+                      "disabled": false,
+                      "description": "Output format for the completed job: `application/json` or `application/xlsx`. Defaults to `application/json`."
+                    }
+                  ],
+                  "url": {
+                    "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto?financial_year=invalid&input=tradebook&output=tradewise_tax_pnl",
+                    "path": [
+                      "it",
+                      "calculator",
+                      "tax-pnl",
+                      "crypto"
+                    ],
+                    "host": [
+                      "{{sandbox_host}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "financial_year",
+                        "value": "invalid",
+                        "disabled": false,
+                        "description": "Financial year for the calculation: `FY 2025-26` or `FY 2026-27`."
+                      },
+                      {
+                        "key": "input",
+                        "value": "tradebook",
+                        "disabled": false,
+                        "description": "Input workbook format. Supported value: `tradebook`."
+                      },
+                      {
+                        "key": "output",
+                        "value": "tradewise_tax_pnl",
+                        "disabled": false,
+                        "description": "Output workbook format. Supported value: `tradewise_tax_pnl`."
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "body": {},
+                  "auth": {
+                    "type": "noauth"
+                  }
+                },
+                "cookie": [],
+                "status": "Unprocessable Entity",
+                "code": 422,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n  \"code\": 422,\n  \"timestamp\": 1619519433924,\n  \"transaction_id\": \"328e459b-5be7-4658-b490-ceee6adbc0a8\",\n  \"message\": \"Invalid financial year\"\n}"
+              },
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Authorization",
+                      "value": "{{access_token}}",
+                      "disabled": false,
+                      "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                    },
+                    {
+                      "key": "x-api-key",
+                      "value": "{{api_key}}",
+                      "disabled": false,
+                      "description": "Sandbox API key."
+                    },
+                    {
+                      "key": "x-accept-type",
+                      "value": "application/json",
+                      "disabled": false,
+                      "description": "Output format for the completed job: `application/json` or `application/xlsx`. Defaults to `application/json`."
+                    }
+                  ],
+                  "url": {
+                    "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto?financial_year=FY%202025-26&input=tradebook&output=tradewise_tax_pnl",
+                    "path": [
+                      "it",
+                      "calculator",
+                      "tax-pnl",
+                      "crypto"
+                    ],
+                    "host": [
+                      "{{sandbox_host}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "financial_year",
+                        "value": "FY 2025-26",
+                        "disabled": false,
+                        "description": "Financial year for the calculation: `FY 2025-26` or `FY 2026-27`."
+                      },
+                      {
+                        "key": "input",
+                        "value": "tradebook",
+                        "disabled": false,
+                        "description": "Input workbook format. Supported value: `tradebook`."
+                      },
+                      {
+                        "key": "output",
+                        "value": "tradewise_tax_pnl",
+                        "disabled": false,
+                        "description": "Output workbook format. Supported value: `tradewise_tax_pnl`."
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "body": {},
+                  "auth": {
+                    "type": "noauth"
+                  }
+                },
+                "cookie": [],
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n  \"code\": 200,\n  \"timestamp\": 1764238552410,\n  \"data\": {\n    \"@entity\": \"in.co.sandbox.it.calculator.tax_pnl.job\",\n    \"job_id\": \"fd590001-fae2-49be-8385-c040b5371750\",\n    \"status\": \"created\",\n    \"created_at\": \"1764238555778\",\n    \"updated_at\": \"1764238555778\",\n    \"url\": \"https://example.com/crypto/input.json\"\n  },\n  \"transaction_id\": \"e58ef68e-a0a8-4c36-84bc-cdd427bd9757\"\n}"
+              }
+            ],
+            "protocolProfileBehavior": {
+              "strictSSL": false,
+              "followRedirects": true
+            }
+          },
+          {
+            "name": "Crypto Tax P&L - Get Job Status",
+            "description": "Returns the current status of a Crypto Tax P&L job.",
+            "event": [],
+            "auth": {},
+            "request": {
+              "auth": {
+                "type": "noauth"
+              },
+              "method": "GET",
+              "body": {},
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "{{access_token}}",
+                  "type": "string",
+                  "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                },
+                {
+                  "key": "x-api-key",
+                  "value": "{{api_key}}",
+                  "type": "string",
+                  "description": "Sandbox API key."
+                },
+                {
+                  "key": "x-api-version",
+                  "value": "",
+                  "type": "string",
+                  "disabled": true,
+                  "description": "API version. Optional for this endpoint."
+                }
+              ],
+              "url": {
+                "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto?job_id={{job_id}}",
+                "path": [
+                  "it",
+                  "calculator",
+                  "tax-pnl",
+                  "crypto"
+                ],
+                "host": [
+                  "{{sandbox_host}}"
+                ],
+                "query": [
+                  {
+                    "key": "job_id",
+                    "value": "{{job_id}}",
+                    "description": "Job identifier returned by Submit Job.",
+                    "type": "string"
+                  }
+                ],
+                "variable": []
+              }
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "GET",
+                  "header": [
+                    {
+                      "key": "Authorization",
+                      "value": "{{access_token}}",
+                      "disabled": false,
+                      "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                    },
+                    {
+                      "key": "x-api-key",
+                      "value": "{{api_key}}",
+                      "disabled": false,
+                      "description": "Sandbox API key."
+                    }
+                  ],
+                  "url": {
+                    "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto?job_id={{job_id}}",
+                    "path": [
+                      "it",
+                      "calculator",
+                      "tax-pnl",
+                      "crypto"
+                    ],
+                    "host": [
+                      "{{sandbox_host}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "job_id",
+                        "value": "{{job_id}}",
+                        "disabled": false,
+                        "description": "Job identifier returned by Submit Job."
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "body": {},
+                  "auth": {
+                    "type": "noauth"
+                  }
+                },
+                "cookie": [],
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n  \"code\": 200,\n  \"timestamp\": 1676979940157,\n  \"transaction_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n  \"data\": {\n    \"@entity\": \"in.co.sandbox.it.calculator.tax_pnl.job\",\n    \"job_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n    \"status\": \"succeeded\",\n    \"created_at\": \"1676979940157\",\n    \"updated_at\": \"1676979940157\",\n    \"url\": \"https://example.com/crypto/output.json\"\n  }\n}"
+              },
+              {
+                "name": "Queued",
+                "originalRequest": {
+                  "method": "GET",
+                  "header": [
+                    {
+                      "key": "Authorization",
+                      "value": "{{access_token}}",
+                      "disabled": false,
+                      "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                    },
+                    {
+                      "key": "x-api-key",
+                      "value": "{{api_key}}",
+                      "disabled": false,
+                      "description": "Sandbox API key."
+                    }
+                  ],
+                  "url": {
+                    "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto?job_id={{job_id}}",
+                    "path": [
+                      "it",
+                      "calculator",
+                      "tax-pnl",
+                      "crypto"
+                    ],
+                    "host": [
+                      "{{sandbox_host}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "job_id",
+                        "value": "{{job_id}}",
+                        "disabled": false,
+                        "description": "Job identifier returned by Submit Job."
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "body": {},
+                  "auth": {
+                    "type": "noauth"
+                  }
+                },
+                "cookie": [],
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n  \"code\": 200,\n  \"timestamp\": 1676979940157,\n  \"transaction_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n  \"data\": {\n    \"@entity\": \"in.co.sandbox.it.calculator.tax_pnl.job\",\n    \"job_id\": \"2aa54d2b-68f6-4871-866a-4eba957a8672\",\n    \"status\": \"queued\",\n    \"created_at\": \"1676979940157\",\n    \"updated_at\": \"1676979940157\"\n  }\n}"
+              },
+              {
+                "name": "Failed",
+                "originalRequest": {
+                  "method": "GET",
+                  "header": [
+                    {
+                      "key": "Authorization",
+                      "value": "{{access_token}}",
+                      "disabled": false,
+                      "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                    },
+                    {
+                      "key": "x-api-key",
+                      "value": "{{api_key}}",
+                      "disabled": false,
+                      "description": "Sandbox API key."
+                    }
+                  ],
+                  "url": {
+                    "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto?job_id={{job_id}}",
+                    "path": [
+                      "it",
+                      "calculator",
+                      "tax-pnl",
+                      "crypto"
+                    ],
+                    "host": [
+                      "{{sandbox_host}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "job_id",
+                        "value": "{{job_id}}",
+                        "disabled": false,
+                        "description": "Job identifier returned by Submit Job."
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "body": {},
+                  "auth": {
+                    "type": "noauth"
+                  }
+                },
+                "cookie": [],
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n  \"code\": 200,\n  \"timestamp\": 1665427380314,\n  \"transaction_id\": \"c01f847c-c42e-4577-9d01-a7208401a922\",\n  \"data\": {\n    \"@entity\": \"in.co.sandbox.it.calculator.tax_pnl.job\",\n    \"job_id\": \"6e8d1908-c062-4846-a811-8f73054acd65\",\n    \"status\": \"failed\",\n    \"created_at\": \"1665427380314\",\n    \"updated_at\": \"1665427380314\",\n    \"message\": \"Sell quantity is more than buy quantity for : MATIC\"\n  }\n}"
+              }
+            ],
+            "protocolProfileBehavior": {
+              "strictSSL": false,
+              "followRedirects": true
+            }
+          },
+          {
+            "name": "Crypto Tax P&L Sync",
+            "description": "Calculates Crypto Tax P&L from a JSON tradebook.",
+            "event": [],
+            "auth": {},
+            "request": {
+              "auth": {
+                "type": "noauth"
+              },
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"name\": \"crypto_currency_tradebook_workbook\",\n  \"@entity\": \"workbook\",\n  \"sheets\": [\n    {\n      \"name\": \"spot_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"spot_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"date\",\n            \"transaction_type\",\n            \"label\",\n            \"received_currency\",\n            \"received_quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"sent_currency\",\n            \"sent_quantity\",\n            \"fee_currency\",\n            \"fee_amount\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"acdcwefew3e1113vcd\",\n              1756721330000,\n              \"buy\",\n              null,\n              \"USDT\",\n              50,\n              75,\n              \"USDT\",\n              6600,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nknee38ni9cd3defeve\",\n              1757930930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              90,\n              \"USDT\",\n              8055,\n              \"USDT\",\n              45,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"hjdj0plsejw3n227890c\",\n              1760522930000,\n              \"buy\",\n              null,\n              \"USDT\",\n              10,\n              88,\n              \"USDT\",\n              7832,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nrezxcetgf2334jk0333d\",\n              1763201330000,\n              \"sell\",\n              null,\n              null,\n              null,\n              125,\n              \"USDT\",\n              11312.5,\n              \"USDT\",\n              8,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"fwhjceco2trsc344f322e\",\n              1763815154000,\n              \"buy\",\n              null,\n              \"USDT\",\n              40,\n              121,\n              \"USDT\",\n              10708.5,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"zxc1rtvmk3456hkkve3w\",\n              1764410930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              131,\n              \"USDT\",\n              11790,\n              \"USDT\",\n              30,\n              \"INR\",\n              25,\n              25\n            ]\n          ]\n        },\n        {\n          \"name\": \"spot_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"symbol\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"USDT\",\n              \"INR\",\n              135,\n              135\n            ]\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"future_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"future_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"contract_name\",\n            \"transaction_type\",\n            \"date\",\n            \"quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"fee_amount\",\n            \"fee_currency\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"addf3434mkvefv456h\",\n              \"BTC-USDT\",\n              \"buy\",\n              1756721330000,\n              7,\n              115,\n              \"USDT\",\n              10120,\n              500,\n              \"INR\",\n              500\n            ],\n            [\n              \"fege4343gbgee344tg\",\n              \"BTC-USDT\",\n              \"sell\",\n              1757930930000,\n              4,\n              155,\n              \"USDT\",\n              13795,\n              750,\n              \"INR\",\n              750\n            ],\n            [\n              \"fhtyjrg35n788985gff3\",\n              \"ETH-USDT\",\n              \"buy\",\n              1760522930000,\n              5,\n              125,\n              \"USDT\",\n              11250,\n              1000,\n              \"INR\",\n              1000\n            ],\n            [\n              \"fhtyjrg35n788985gff4\",\n              \"XRP-USDT\",\n              \"buy\",\n              1763201330000,\n              3,\n              105,\n              \"USDT\",\n              9555,\n              1250,\n              \"INR\",\n              1250\n            ],\n            [\n              \"fhtyjrg35n788985gff5\",\n              \"ETH-USDT\",\n              \"sell\",\n              1764410930000,\n              4,\n              100,\n              \"USDT\",\n              9200,\n              1500,\n              \"INR\",\n              1500\n            ]\n          ]\n        },\n        {\n          \"name\": \"future_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"contract_name\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"BTC-USDT\",\n              \"INR\",\n              175,\n              175\n            ],\n            [\n              \"ETH-USDT\",\n              \"INR\",\n              130,\n              130\n            ],\n            [\n              \"XRP-USDT\",\n              \"INR\",\n              110,\n              110\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "{{access_token}}",
+                  "type": "string",
+                  "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                },
+                {
+                  "key": "x-api-key",
+                  "value": "{{api_key}}",
+                  "type": "string",
+                  "description": "Sandbox API key."
+                },
+                {
+                  "key": "x-api-version",
+                  "value": "",
+                  "type": "string",
+                  "disabled": true,
+                  "description": "API version. Optional for this endpoint."
+                },
+                {
+                  "key": "x-accept-type",
+                  "value": "application/json",
+                  "description": "Output format: `application/json` or `application/xlsx`. Defaults to `application/json`. For `FY 2026-27`, the current synchronous Excel download link is unusable.",
+                  "type": "string"
+                }
+              ],
+              "url": {
+                "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto/sync?financial_year=FY%202025-26&input=tradebook&output=tradewise_tax_pnl",
+                "path": [
+                  "it",
+                  "calculator",
+                  "tax-pnl",
+                  "crypto",
+                  "sync"
+                ],
+                "host": [
+                  "{{sandbox_host}}"
+                ],
+                "query": [
+                  {
+                    "key": "financial_year",
+                    "value": "FY 2025-26",
+                    "description": "Financial year for the calculation: `FY 2025-26` or `FY 2026-27`.",
+                    "type": "string"
+                  },
+                  {
+                    "key": "input",
+                    "value": "tradebook",
+                    "description": "Input workbook format. Supported value: `tradebook`.",
+                    "type": "string"
+                  },
+                  {
+                    "key": "output",
+                    "value": "tradewise_tax_pnl",
+                    "description": "Output workbook format. Supported value: `tradewise_tax_pnl`.",
+                    "type": "string"
+                  }
+                ],
+                "variable": []
+              }
+            },
+            "response": [
+              {
+                "name": "Invalid financial year",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Authorization",
+                      "value": "{{access_token}}",
+                      "disabled": false,
+                      "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                    },
+                    {
+                      "key": "x-api-key",
+                      "value": "{{api_key}}",
+                      "disabled": false,
+                      "description": "Sandbox API key."
+                    },
+                    {
+                      "key": "x-accept-type",
+                      "value": "application/json",
+                      "disabled": false,
+                      "description": "Output format: `application/json` or `application/xlsx`. Defaults to `application/json`. For `FY 2026-27`, the current synchronous Excel download link is unusable."
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "disabled": false
+                    }
+                  ],
+                  "url": {
+                    "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto/sync?financial_year=invalid&input=tradebook&output=tradewise_tax_pnl",
+                    "path": [
+                      "it",
+                      "calculator",
+                      "tax-pnl",
+                      "crypto",
+                      "sync"
+                    ],
+                    "host": [
+                      "{{sandbox_host}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "financial_year",
+                        "value": "invalid",
+                        "disabled": false,
+                        "description": "Financial year for the calculation: `FY 2025-26` or `FY 2026-27`."
+                      },
+                      {
+                        "key": "input",
+                        "value": "tradebook",
+                        "disabled": false,
+                        "description": "Input workbook format. Supported value: `tradebook`."
+                      },
+                      {
+                        "key": "output",
+                        "value": "tradewise_tax_pnl",
+                        "disabled": false,
+                        "description": "Output workbook format. Supported value: `tradewise_tax_pnl`."
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"crypto_currency_tradebook_workbook\",\n  \"@entity\": \"workbook\",\n  \"sheets\": [\n    {\n      \"name\": \"spot_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"spot_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"date\",\n            \"transaction_type\",\n            \"label\",\n            \"received_currency\",\n            \"received_quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"sent_currency\",\n            \"sent_quantity\",\n            \"fee_currency\",\n            \"fee_amount\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"acdcwefew3e1113vcd\",\n              1756721330000,\n              \"buy\",\n              null,\n              \"USDT\",\n              50,\n              75,\n              \"USDT\",\n              6600,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nknee38ni9cd3defeve\",\n              1757930930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              90,\n              \"USDT\",\n              8055,\n              \"USDT\",\n              45,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"hjdj0plsejw3n227890c\",\n              1760522930000,\n              \"buy\",\n              null,\n              \"USDT\",\n              10,\n              88,\n              \"USDT\",\n              7832,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nrezxcetgf2334jk0333d\",\n              1763201330000,\n              \"sell\",\n              null,\n              null,\n              null,\n              125,\n              \"USDT\",\n              11312.5,\n              \"USDT\",\n              8,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"fwhjceco2trsc344f322e\",\n              1763815154000,\n              \"buy\",\n              null,\n              \"USDT\",\n              40,\n              121,\n              \"USDT\",\n              10708.5,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"zxc1rtvmk3456hkkve3w\",\n              1764410930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              131,\n              \"USDT\",\n              11790,\n              \"USDT\",\n              30,\n              \"INR\",\n              25,\n              25\n            ]\n          ]\n        },\n        {\n          \"name\": \"spot_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"symbol\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"USDT\",\n              \"INR\",\n              135,\n              135\n            ]\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"future_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"future_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"contract_name\",\n            \"transaction_type\",\n            \"date\",\n            \"quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"fee_amount\",\n            \"fee_currency\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"addf3434mkvefv456h\",\n              \"BTC-USDT\",\n              \"buy\",\n              1756721330000,\n              7,\n              115,\n              \"USDT\",\n              10120,\n              500,\n              \"INR\",\n              500\n            ],\n            [\n              \"fege4343gbgee344tg\",\n              \"BTC-USDT\",\n              \"sell\",\n              1757930930000,\n              4,\n              155,\n              \"USDT\",\n              13795,\n              750,\n              \"INR\",\n              750\n            ],\n            [\n              \"fhtyjrg35n788985gff3\",\n              \"ETH-USDT\",\n              \"buy\",\n              1760522930000,\n              5,\n              125,\n              \"USDT\",\n              11250,\n              1000,\n              \"INR\",\n              1000\n            ],\n            [\n              \"fhtyjrg35n788985gff4\",\n              \"XRP-USDT\",\n              \"buy\",\n              1763201330000,\n              3,\n              105,\n              \"USDT\",\n              9555,\n              1250,\n              \"INR\",\n              1250\n            ],\n            [\n              \"fhtyjrg35n788985gff5\",\n              \"ETH-USDT\",\n              \"sell\",\n              1764410930000,\n              4,\n              100,\n              \"USDT\",\n              9200,\n              1500,\n              \"INR\",\n              1500\n            ]\n          ]\n        },\n        {\n          \"name\": \"future_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"contract_name\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"BTC-USDT\",\n              \"INR\",\n              175,\n              175\n            ],\n            [\n              \"ETH-USDT\",\n              \"INR\",\n              130,\n              130\n            ],\n            [\n              \"XRP-USDT\",\n              \"INR\",\n              110,\n              110\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "auth": {
+                    "type": "noauth"
+                  }
+                },
+                "cookie": [],
+                "status": "Unprocessable Entity",
+                "code": 422,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n  \"code\": 422,\n  \"timestamp\": 1619519433924,\n  \"transaction_id\": \"328e459b-5be7-4658-b490-ceee6adbc0a8\",\n  \"message\": \"Invalid financial year\"\n}"
+              },
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "POST",
+                  "header": [
+                    {
+                      "key": "Authorization",
+                      "value": "{{access_token}}",
+                      "disabled": false,
+                      "description": "Access token returned by Authenticate, without a `Bearer` prefix."
+                    },
+                    {
+                      "key": "x-api-key",
+                      "value": "{{api_key}}",
+                      "disabled": false,
+                      "description": "Sandbox API key."
+                    },
+                    {
+                      "key": "x-accept-type",
+                      "value": "application/json",
+                      "disabled": false,
+                      "description": "Output format: `application/json` or `application/xlsx`. Defaults to `application/json`. For `FY 2026-27`, the current synchronous Excel download link is unusable."
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "disabled": false
+                    }
+                  ],
+                  "url": {
+                    "raw": "{{sandbox_host}}/it/calculator/tax-pnl/crypto/sync?financial_year=FY%202025-26&input=tradebook&output=tradewise_tax_pnl",
+                    "path": [
+                      "it",
+                      "calculator",
+                      "tax-pnl",
+                      "crypto",
+                      "sync"
+                    ],
+                    "host": [
+                      "{{sandbox_host}}"
+                    ],
+                    "query": [
+                      {
+                        "key": "financial_year",
+                        "value": "FY 2025-26",
+                        "disabled": false,
+                        "description": "Financial year for the calculation: `FY 2025-26` or `FY 2026-27`."
+                      },
+                      {
+                        "key": "input",
+                        "value": "tradebook",
+                        "disabled": false,
+                        "description": "Input workbook format. Supported value: `tradebook`."
+                      },
+                      {
+                        "key": "output",
+                        "value": "tradewise_tax_pnl",
+                        "disabled": false,
+                        "description": "Output workbook format. Supported value: `tradewise_tax_pnl`."
+                      }
+                    ],
+                    "variable": []
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"crypto_currency_tradebook_workbook\",\n  \"@entity\": \"workbook\",\n  \"sheets\": [\n    {\n      \"name\": \"spot_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"spot_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"date\",\n            \"transaction_type\",\n            \"label\",\n            \"received_currency\",\n            \"received_quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"sent_currency\",\n            \"sent_quantity\",\n            \"fee_currency\",\n            \"fee_amount\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"acdcwefew3e1113vcd\",\n              1756721330000,\n              \"buy\",\n              null,\n              \"USDT\",\n              50,\n              75,\n              \"USDT\",\n              6600,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nknee38ni9cd3defeve\",\n              1757930930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              90,\n              \"USDT\",\n              8055,\n              \"USDT\",\n              45,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"hjdj0plsejw3n227890c\",\n              1760522930000,\n              \"buy\",\n              null,\n              \"USDT\",\n              10,\n              88,\n              \"USDT\",\n              7832,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nrezxcetgf2334jk0333d\",\n              1763201330000,\n              \"sell\",\n              null,\n              null,\n              null,\n              125,\n              \"USDT\",\n              11312.5,\n              \"USDT\",\n              8,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"fwhjceco2trsc344f322e\",\n              1763815154000,\n              \"buy\",\n              null,\n              \"USDT\",\n              40,\n              121,\n              \"USDT\",\n              10708.5,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"zxc1rtvmk3456hkkve3w\",\n              1764410930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              131,\n              \"USDT\",\n              11790,\n              \"USDT\",\n              30,\n              \"INR\",\n              25,\n              25\n            ]\n          ]\n        },\n        {\n          \"name\": \"spot_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"symbol\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"USDT\",\n              \"INR\",\n              135,\n              135\n            ]\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"future_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"future_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"contract_name\",\n            \"transaction_type\",\n            \"date\",\n            \"quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"fee_amount\",\n            \"fee_currency\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"addf3434mkvefv456h\",\n              \"BTC-USDT\",\n              \"buy\",\n              1756721330000,\n              7,\n              115,\n              \"USDT\",\n              10120,\n              500,\n              \"INR\",\n              500\n            ],\n            [\n              \"fege4343gbgee344tg\",\n              \"BTC-USDT\",\n              \"sell\",\n              1757930930000,\n              4,\n              155,\n              \"USDT\",\n              13795,\n              750,\n              \"INR\",\n              750\n            ],\n            [\n              \"fhtyjrg35n788985gff3\",\n              \"ETH-USDT\",\n              \"buy\",\n              1760522930000,\n              5,\n              125,\n              \"USDT\",\n              11250,\n              1000,\n              \"INR\",\n              1000\n            ],\n            [\n              \"fhtyjrg35n788985gff4\",\n              \"XRP-USDT\",\n              \"buy\",\n              1763201330000,\n              3,\n              105,\n              \"USDT\",\n              9555,\n              1250,\n              \"INR\",\n              1250\n            ],\n            [\n              \"fhtyjrg35n788985gff5\",\n              \"ETH-USDT\",\n              \"sell\",\n              1764410930000,\n              4,\n              100,\n              \"USDT\",\n              9200,\n              1500,\n              \"INR\",\n              1500\n            ]\n          ]\n        },\n        {\n          \"name\": \"future_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"contract_name\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"BTC-USDT\",\n              \"INR\",\n              175,\n              175\n            ],\n            [\n              \"ETH-USDT\",\n              \"INR\",\n              130,\n              130\n            ],\n            [\n              \"XRP-USDT\",\n              \"INR\",\n              110,\n              110\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "auth": {
+                    "type": "noauth"
+                  }
+                },
+                "cookie": [],
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{\n  \"code\": 200,\n  \"timestamp\": 1796214593046,\n  \"data\": {\n    \"metadata\": null,\n    \"@entity\": \"workbook\",\n    \"sheets\": [\n      {\n        \"metadata\": null,\n        \"@entity\": \"sheet\",\n        \"blocks\": [\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"symbol\",\n              \"quantity\",\n              \"buy_trade_id\",\n              \"buy_date\",\n              \"buy_price\",\n              \"sell_trade_id\",\n              \"sell_date\",\n              \"sell_price\",\n              \"holding_period\",\n              \"realized_pnl\",\n              \"transfer_expenses\",\n              \"net_realized_pnl\",\n              \"nature_of_settlement\",\n              \"taxable_pnl\",\n              \"turnover\",\n              \"income_head\",\n              \"income_sub_head\",\n              \"tax_rate\",\n              \"section\"\n            ],\n            \"rows\": [\n              [\n                \"USDT\",\n                45,\n                \"acdcwefew3e1113vcd\",\n                1756721330000,\n                6600.0,\n                \"nknee38ni9cd3defeve\",\n                1757930930000,\n                8055.0,\n                \"short_term\",\n                65475.0,\n                70.0,\n                65405.0,\n                \"trade\",\n                65475.0,\n                362475.0,\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"115BBH\"\n              ],\n              [\n                \"USDT\",\n                5,\n                \"acdcwefew3e1113vcd\",\n                1756721330000,\n                6600.0,\n                \"nrezxcetgf2334jk0333d\",\n                1763201330000,\n                11312.5,\n                \"short_term\",\n                23562.5,\n                20.625,\n                23541.875,\n                \"trade\",\n                23562.5,\n                56562.5,\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"115BBH\"\n              ],\n              [\n                \"USDT\",\n                3,\n                \"hjdj0plsejw3n227890c\",\n                1760522930000,\n                7832.0,\n                \"nrezxcetgf2334jk0333d\",\n                1763201330000,\n                11312.5,\n                \"short_term\",\n                10441.5,\n                24.375,\n                10417.125,\n                \"trade\",\n                10441.5,\n                33937.5,\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"115BBH\"\n              ],\n              [\n                \"USDT\",\n                7,\n                \"hjdj0plsejw3n227890c\",\n                1760522930000,\n                7832.0,\n                \"zxc1rtvmk3456hkkve3w\",\n                1764410930000,\n                11790.0,\n                \"short_term\",\n                27706.0,\n                40.8333,\n                27665.1667,\n                \"trade\",\n                27706.0,\n                82530.0,\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"115BBH\"\n              ],\n              [\n                \"USDT\",\n                23,\n                \"fwhjceco2trsc344f322e\",\n                1763815154000,\n                10708.5,\n                \"zxc1rtvmk3456hkkve3w\",\n                1764410930000,\n                11790.0,\n                \"short_term\",\n                24874.5,\n                47.9167,\n                24826.5833,\n                \"trade\",\n                24874.5,\n                271170.0,\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"115BBH\"\n              ]\n            ],\n            \"name\": \"spot_tradewise_tax_pnl_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"symbol\",\n              \"quantity\",\n              \"buy_date\",\n              \"buy_price\",\n              \"last_traded_price\",\n              \"unrealized_pnl\"\n            ],\n            \"rows\": [\n              [\n                \"USDT\",\n                17,\n                1763815154000,\n                10708.5,\n                135.0,\n                -179749.5\n              ]\n            ],\n            \"name\": \"spot_tradewise_holding_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"symbol\",\n              \"quantity\",\n              \"sell_date\",\n              \"sell_price\",\n              \"last_traded_price\",\n              \"unrealized_pnl\"\n            ],\n            \"rows\": null,\n            \"name\": \"spot_tradewise_open_sell_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"vda\",\n              \"quantity\",\n              \"id\",\n              \"date_of_receipt\",\n              \"price_per_unit\",\n              \"total_receipts\",\n              \"expenses\",\n              \"net_income\",\n              \"nature_of_receipt\",\n              \"taxable_income\",\n              \"income_head\",\n              \"income_sub_head\",\n              \"tax_rate\"\n            ],\n            \"rows\": [],\n            \"name\": \"spot_tradewise_receipts_tax_pnl_table\"\n          }\n        ],\n        \"name\": \"spot_tradewise_tax_pnl_sheet\"\n      },\n      {\n        \"metadata\": null,\n        \"@entity\": \"sheet\",\n        \"blocks\": [\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"contract_name\",\n              \"quantity\",\n              \"buy_trade_id\",\n              \"buy_date\",\n              \"buy_price\",\n              \"sell_trade_id\",\n              \"sell_date\",\n              \"sell_price\",\n              \"realized_pnl\",\n              \"transfer_expenses\",\n              \"net_realized_pnl\",\n              \"taxable_pnl\",\n              \"turnover\",\n              \"income_head\",\n              \"income_sub_head\",\n              \"tax_rate\"\n            ],\n            \"rows\": [\n              [\n                \"BTC-USDT\",\n                4,\n                \"addf3434mkvefv456h\",\n                1756721330000,\n                10120.0,\n                \"fege4343gbgee344tg\",\n                1757930930000,\n                13795.0,\n                14700.0,\n                1035.7143,\n                13664.2857,\n                13664.2857,\n                13664.2857,\n                \"business_and_profession\",\n                \"non_speculative\",\n                \"slab_rate\"\n              ],\n              [\n                \"ETH-USDT\",\n                4,\n                \"fhtyjrg35n788985gff3\",\n                1760522930000,\n                11250.0,\n                \"fhtyjrg35n788985gff5\",\n                1764410930000,\n                9200.0,\n                -8200.0,\n                2300.0,\n                -10500.0,\n                -10500.0,\n                10500.0,\n                \"business_and_profession\",\n                \"non_speculative\",\n                \"slab_rate\"\n              ]\n            ],\n            \"name\": \"future_tradewise_tax_pnl_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"contract_name\",\n              \"quantity\",\n              \"trade_date\",\n              \"trade_price\",\n              \"last_traded_price\",\n              \"transaction_type\",\n              \"unrealized_pnl\"\n            ],\n            \"rows\": [\n              [\n                \"BTC-USDT\",\n                3,\n                1756721330000,\n                10120.0,\n                175.0,\n                \"buy\",\n                -29835.0\n              ],\n              [\n                \"XRP-USDT\",\n                3,\n                1763201330000,\n                9555.0,\n                110.0,\n                \"buy\",\n                -28335.0\n              ],\n              [\n                \"ETH-USDT\",\n                1,\n                1760522930000,\n                11250.0,\n                130.0,\n                \"buy\",\n                -11120.0\n              ]\n            ],\n            \"name\": \"future_tradewise_open_position_table\"\n          }\n        ],\n        \"name\": \"future_tradewise_tax_pnl_sheet\"\n      },\n      {\n        \"metadata\": null,\n        \"@entity\": \"sheet\",\n        \"blocks\": [\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"nature_of_receipt\",\n              \"income_head\",\n              \"income_sub_head\",\n              \"holding_period\",\n              \"realised_pnl\",\n              \"transfer_expense\",\n              \"net_realized_pnl\",\n              \"taxable_pnl\"\n            ],\n            \"rows\": null,\n            \"name\": \"receipt_summary_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"nature_of_settlement\",\n              \"income_head\",\n              \"income_sub_head\",\n              \"holding_period\",\n              \"realised_pnl\",\n              \"transfer_expense\",\n              \"net_realized_pnl\",\n              \"taxable_pnl\"\n            ],\n            \"rows\": [\n              [\n                \"trade\",\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"short_term\",\n                152059.5,\n                203.75,\n                151855.75,\n                152059.5\n              ],\n              [\n                \"trade\",\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                6500.0,\n                3335.7143,\n                3164.2857,\n                3164.2857\n              ]\n            ],\n            \"name\": \"settlement_summary_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"partition\",\n              \"asset_class\",\n              \"asset_type\",\n              \"income_head\",\n              \"income_sub_head\",\n              \"tax_rate\",\n              \"section\",\n              \"holding_period\",\n              \"turnover\",\n              \"buy_value\",\n              \"sell_value\",\n              \"cost_of_acquisition\",\n              \"realized_pnl\",\n              \"transfer_expenses\",\n              \"net_realized_pnl\",\n              \"taxable_pnl\"\n            ],\n            \"rows\": [\n              [\n                1,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                3,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                4,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                5,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                1,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                \"monetary_gift\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                \"monetary_gift\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                3,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                \"monetary_gift\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                4,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                \"monetary_gift\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                5,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                \"monetary_gift\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                1,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                3,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                4,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                5,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                1,\n                \"crypto\",\n                \"future\",\n                \"business_and_profession\",\n                \"non_speculative\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"crypto\",\n                \"future\",\n                \"business_and_profession\",\n                \"non_speculative\",\n                \"slab_rate\",\n                null,\n                null,\n                13664.2857,\n                40480.0,\n                55180.0,\n                40480.0,\n                14700.0,\n                1035.7143,\n                13664.2857,\n                13664.2857\n              ],\n              [\n                3,\n                \"crypto\",\n                \"future\",\n                \"business_and_profession\",\n                \"non_speculative\",\n                \"slab_rate\",\n                null,\n                null,\n                10500.0,\n                45000.0,\n                36800.0,\n                45000.0,\n                -8200.0,\n                2300.0,\n                -10500.0,\n                -10500.0\n              ],\n              [\n                4,\n                \"crypto\",\n                \"future\",\n                \"business_and_profession\",\n                \"non_speculative\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                5,\n                \"crypto\",\n                \"future\",\n                \"business_and_profession\",\n                \"non_speculative\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"115BBH\",\n                \"short_term\",\n                362475.0,\n                297000.0,\n                362475.0,\n                297000.0,\n                65475.0,\n                70.0,\n                65405.0,\n                65475.0\n              ],\n              [\n                3,\n                \"crypto\",\n                \"cryptocurrency\",\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"115BBH\",\n                \"short_term\",\n                444200.0,\n                357615.5,\n                444200.0,\n                357615.5,\n                86584.5,\n                133.75,\n                86450.75,\n                86584.5\n              ]\n            ],\n            \"name\": \"partition_wise_asset_wise_tax_pnl_summary_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"partition\",\n              \"income_head\",\n              \"income_sub_head\",\n              \"holding_period\",\n              \"tax_rate\",\n              \"section\",\n              \"turnover\",\n              \"buy_value\",\n              \"cost_of_acquisition\",\n              \"sell_value\",\n              \"realized_pnl\",\n              \"transfer_expenses\",\n              \"net_realized_pnl\",\n              \"taxable_pnl\"\n            ],\n            \"rows\": [\n              [\n                1,\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                3,\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                4,\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                5,\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                1,\n                \"other\",\n                \"monetary_gift\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"other\",\n                \"monetary_gift\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                3,\n                \"other\",\n                \"monetary_gift\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                4,\n                \"other\",\n                \"monetary_gift\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                5,\n                \"other\",\n                \"monetary_gift\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                1,\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                3,\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                4,\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                5,\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                1,\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                \"slab_rate\",\n                null,\n                13664.2857,\n                40480.0,\n                40480.0,\n                55180.0,\n                14700.0,\n                1035.7143,\n                13664.2857,\n                13664.2857\n              ],\n              [\n                3,\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                \"slab_rate\",\n                null,\n                10500.0,\n                45000.0,\n                45000.0,\n                36800.0,\n                -8200.0,\n                2300.0,\n                -10500.0,\n                -10500.0\n              ],\n              [\n                4,\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                5,\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                2,\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"short_term\",\n                \"30\",\n                \"115BBH\",\n                362475.0,\n                297000.0,\n                297000.0,\n                362475.0,\n                65475.0,\n                70.0,\n                65405.0,\n                65475.0\n              ],\n              [\n                3,\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"short_term\",\n                \"30\",\n                \"115BBH\",\n                444200.0,\n                357615.5,\n                357615.5,\n                444200.0,\n                86584.5,\n                133.75,\n                86450.75,\n                86584.5\n              ]\n            ],\n            \"name\": \"accrued_tax_pnl_summary_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"income_head\",\n              \"income_sub_head\",\n              \"holding_period\",\n              \"tax_rate\",\n              \"section\",\n              \"turnover\",\n              \"buy_value\",\n              \"cost_of_acquisition\",\n              \"sell_value\",\n              \"realized_pnl\",\n              \"transfer_expense\",\n              \"net_realized_pnl\",\n              \"taxable_pnl\"\n            ],\n            \"rows\": [\n              [\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                \"other\",\n                \"monetary_gift\",\n                null,\n                \"slab_rate\",\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                \"slab_rate\",\n                null,\n                24164.2857,\n                85480.0,\n                85480.0,\n                91980.0,\n                6500.0,\n                3335.7143,\n                3164.2857,\n                3164.2857\n              ],\n              [\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"short_term\",\n                \"30\",\n                \"115BBH\",\n                806675.0,\n                654615.5,\n                654615.5,\n                806675.0,\n                152059.5,\n                203.75,\n                151855.75,\n                152059.5\n              ]\n            ],\n            \"name\": \"tax_pnl_summary_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"asset_class\",\n              \"asset_type\",\n              \"income_head\",\n              \"income_sub_head\",\n              \"tax_rate\",\n              \"section\",\n              \"holding_period\",\n              \"turnover\",\n              \"buy_value\",\n              \"cost_of_acquisition\",\n              \"sell_value\",\n              \"realized_pnl\",\n              \"transfer_expenses\",\n              \"net_realized_pnl\",\n              \"taxable_pnl\"\n            ],\n            \"rows\": [\n              [\n                \"crypto\",\n                \"cryptocurrency\",\n                \"business_and_profession\",\n                \"virtual_digital_asset\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                \"monetary_gift\",\n                \"slab_rate\",\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                \"crypto\",\n                \"cryptocurrency\",\n                \"other\",\n                null,\n                null,\n                null,\n                null,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0,\n                0.0\n              ],\n              [\n                \"crypto\",\n                \"future\",\n                \"business_and_profession\",\n                \"non_speculative\",\n                \"slab_rate\",\n                null,\n                null,\n                24164.2857,\n                85480.0,\n                85480.0,\n                91980.0,\n                6500.0,\n                3335.7143,\n                3164.2857,\n                3164.2857\n              ],\n              [\n                \"crypto\",\n                \"cryptocurrency\",\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"115BBH\",\n                \"short_term\",\n                806675.0,\n                654615.5,\n                654615.5,\n                806675.0,\n                152059.5,\n                203.75,\n                151855.75,\n                152059.5\n              ]\n            ],\n            \"name\": \"asset_wise_tax_pnl_summary_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"holding_period\",\n              \"section\",\n              \"tax_rate\",\n              \"taxable_income\",\n              \"income_setoff_against_stcl_30_percent\",\n              \"income_setoff_against_ltcl_30_percent\",\n              \"income_setoff\",\n              \"net_taxable_income\"\n            ],\n            \"rows\": [\n              [\n                \"short_term\",\n                null,\n                \"slab_rate\",\n                0,\n                0,\n                null,\n                null,\n                0\n              ],\n              [\n                \"short_term\",\n                \"115BBH\",\n                \"30\",\n                152060,\n                null,\n                0,\n                null,\n                152060\n              ],\n              [\n                \"long_term\",\n                \"115BBH\",\n                \"30\",\n                0,\n                0,\n                null,\n                null,\n                0\n              ]\n            ],\n            \"name\": \"current_year_capital_gains_adjustment_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"holding_period\",\n              \"section\",\n              \"tax_rate\",\n              \"loss\",\n              \"loss_setoff_against_stcg_30_percent\",\n              \"loss_setoff_against_ltcg_30_percent\",\n              \"losses_setoff\",\n              \"losses_remaining\"\n            ],\n            \"rows\": [\n              [\n                \"short_term\",\n                null,\n                \"slab_rate\",\n                0,\n                null,\n                0,\n                0,\n                0\n              ],\n              [\n                \"long_term\",\n                \"115BBH\",\n                \"30\",\n                0,\n                null,\n                null,\n                null,\n                null\n              ],\n              [\n                \"short_term\",\n                \"115BBH\",\n                \"30\",\n                0,\n                0,\n                0,\n                0,\n                null\n              ]\n            ],\n            \"name\": \"current_year_capital_loss_adjustment_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"income_head\",\n              \"income_sub_head\",\n              \"tax_rate\",\n              \"holding_period\",\n              \"section\",\n              \"taxable_income\",\n              \"income_setoff_against_non_speculative_business_loss\",\n              \"income_setoff_against_loss_from_other_sources\",\n              \"income_setoff_against_stcl_30_percent\",\n              \"income_setoff_against_ltcl_30_percent\",\n              \"net_taxable_income\"\n            ],\n            \"rows\": [\n              [\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                null,\n                null,\n                3164,\n                0,\n                0,\n                null,\n                null,\n                3164\n              ],\n              [\n                \"other\",\n                null,\n                \"slab_rate\",\n                null,\n                null,\n                0,\n                0,\n                0,\n                null,\n                null,\n                0\n              ],\n              [\n                \"capital_gains\",\n                \"securities\",\n                \"slab_rate\",\n                \"short_term\",\n                null,\n                0,\n                0,\n                0,\n                0,\n                null,\n                0\n              ],\n              [\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"short_term\",\n                \"115BBH\",\n                152060,\n                0,\n                0,\n                0,\n                null,\n                152060\n              ],\n              [\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"long_term\",\n                \"115BBH\",\n                0,\n                0,\n                0,\n                0,\n                null,\n                0\n              ]\n            ],\n            \"name\": \"current_year_income_adjustment_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"income_head\",\n              \"income_sub_head\",\n              \"tax_rate\",\n              \"holding_period\",\n              \"section\",\n              \"taxable_loss\",\n              \"loss_setoff_against_non_speculative_business_income\",\n              \"loss_setoff_against_stcg_30_percent\",\n              \"loss_setoff_against_ltcg_30_percent\",\n              \"loss_setoff_against_other_income\",\n              \"total_losses_setoff\",\n              \"losses_remaining\"\n            ],\n            \"rows\": [\n              [\n                \"business_and_profession\",\n                \"non_speculative\",\n                null,\n                null,\n                null,\n                0,\n                0,\n                0,\n                null,\n                0,\n                0,\n                0\n              ],\n              [\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"short_term\",\n                \"115BBH\",\n                0,\n                null,\n                0,\n                null,\n                null,\n                0,\n                null\n              ],\n              [\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"slab_rate\",\n                \"short_term\",\n                null,\n                0,\n                null,\n                0,\n                null,\n                null,\n                0,\n                0\n              ],\n              [\n                \"capital_gains\",\n                \"virtual_digital_asset\",\n                \"30\",\n                \"long_term\",\n                \"115BBH\",\n                0,\n                null,\n                null,\n                null,\n                null,\n                0,\n                null\n              ]\n            ],\n            \"name\": \"current_year_loss_adjustment_table\"\n          },\n          {\n            \"metadata\": null,\n            \"@entity\": \"table\",\n            \"header\": [\n              \"partition\",\n              \"net_taxable_stcg\",\n              \"net_taxable_ltcg\",\n              \"net_taxable_stcg_30\",\n              \"net_taxable_ltcg_30\"\n            ],\n            \"rows\": [\n              [\n                1,\n                0,\n                0,\n                0,\n                0\n              ],\n              [\n                2,\n                65475,\n                0,\n                65475,\n                0\n              ],\n              [\n                3,\n                86585,\n                0,\n                86585,\n                0\n              ],\n              [\n                4,\n                0,\n                0,\n                0,\n                0\n              ],\n              [\n                5,\n                0,\n                0,\n                0,\n                0\n              ]\n            ],\n            \"name\": \"accrued_capital_gains_table\"\n          }\n        ],\n        \"name\": \"tax_pnl_summary_sheet\"\n      }\n    ],\n    \"name\": \"crypto_currency_tradewise_tax_pnl_workbook\"\n  },\n  \"transaction_id\": \"daf45832-e5e5-498e-9f34-fca64ac33aa3\"\n}"
+              }
+            ],
+            "protocolProfileBehavior": {
+              "strictSSL": false,
+              "followRedirects": true
+            }
+          },
+          {
+            "name": "PUT tradebook",
+            "description": "Upload the workbook JSON to the complete signed URL returned by Submit Job. Do not add Sandbox authentication headers. Successful S3 PUT returns HTTP 200 with an empty response body.",
+            "event": [],
+            "auth": {},
+            "request": {
+              "auth": {
+                "type": "noauth"
+              },
+              "method": "PUT",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"name\": \"crypto_currency_tradebook_workbook\",\n  \"@entity\": \"workbook\",\n  \"sheets\": [\n    {\n      \"name\": \"spot_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"spot_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"date\",\n            \"transaction_type\",\n            \"label\",\n            \"received_currency\",\n            \"received_quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"sent_currency\",\n            \"sent_quantity\",\n            \"fee_currency\",\n            \"fee_amount\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"acdcwefew3e1113vcd\",\n              1756721330000,\n              \"buy\",\n              null,\n              \"USDT\",\n              50,\n              75,\n              \"USDT\",\n              6600,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nknee38ni9cd3defeve\",\n              1757930930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              90,\n              \"USDT\",\n              8055,\n              \"USDT\",\n              45,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"hjdj0plsejw3n227890c\",\n              1760522930000,\n              \"buy\",\n              null,\n              \"USDT\",\n              10,\n              88,\n              \"USDT\",\n              7832,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nrezxcetgf2334jk0333d\",\n              1763201330000,\n              \"sell\",\n              null,\n              null,\n              null,\n              125,\n              \"USDT\",\n              11312.5,\n              \"USDT\",\n              8,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"fwhjceco2trsc344f322e\",\n              1763815154000,\n              \"buy\",\n              null,\n              \"USDT\",\n              40,\n              121,\n              \"USDT\",\n              10708.5,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"zxc1rtvmk3456hkkve3w\",\n              1764410930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              131,\n              \"USDT\",\n              11790,\n              \"USDT\",\n              30,\n              \"INR\",\n              25,\n              25\n            ]\n          ]\n        },\n        {\n          \"name\": \"spot_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"symbol\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"USDT\",\n              \"INR\",\n              135,\n              135\n            ]\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"future_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"future_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"contract_name\",\n            \"transaction_type\",\n            \"date\",\n            \"quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"fee_amount\",\n            \"fee_currency\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"addf3434mkvefv456h\",\n              \"BTC-USDT\",\n              \"buy\",\n              1756721330000,\n              7,\n              115,\n              \"USDT\",\n              10120,\n              500,\n              \"INR\",\n              500\n            ],\n            [\n              \"fege4343gbgee344tg\",\n              \"BTC-USDT\",\n              \"sell\",\n              1757930930000,\n              4,\n              155,\n              \"USDT\",\n              13795,\n              750,\n              \"INR\",\n              750\n            ],\n            [\n              \"fhtyjrg35n788985gff3\",\n              \"ETH-USDT\",\n              \"buy\",\n              1760522930000,\n              5,\n              125,\n              \"USDT\",\n              11250,\n              1000,\n              \"INR\",\n              1000\n            ],\n            [\n              \"fhtyjrg35n788985gff4\",\n              \"XRP-USDT\",\n              \"buy\",\n              1763201330000,\n              3,\n              105,\n              \"USDT\",\n              9555,\n              1250,\n              \"INR\",\n              1250\n            ],\n            [\n              \"fhtyjrg35n788985gff5\",\n              \"ETH-USDT\",\n              \"sell\",\n              1764410930000,\n              4,\n              100,\n              \"USDT\",\n              9200,\n              1500,\n              \"INR\",\n              1500\n            ]\n          ]\n        },\n        {\n          \"name\": \"future_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"contract_name\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"BTC-USDT\",\n              \"INR\",\n              175,\n              175\n            ],\n            [\n              \"ETH-USDT\",\n              \"INR\",\n              130,\n              130\n            ],\n            [\n              \"XRP-USDT\",\n              \"INR\",\n              110,\n              110\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}",
+                "options": {
+                  "raw": {
+                    "language": "json"
+                  }
+                }
+              },
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "type": "string"
+                }
+              ],
+              "url": {
+                "raw": "{{s3_signed_url}}",
+                "path": [],
+                "query": [],
+                "variable": []
+              }
+            },
+            "response": [
+              {
+                "name": "Success",
+                "originalRequest": {
+                  "method": "PUT",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json",
+                      "disabled": false
+                    }
+                  ],
+                  "url": {
+                    "raw": "{{s3_signed_url}}",
+                    "path": [],
+                    "query": [],
+                    "variable": []
+                  },
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"crypto_currency_tradebook_workbook\",\n  \"@entity\": \"workbook\",\n  \"sheets\": [\n    {\n      \"name\": \"spot_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"spot_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"date\",\n            \"transaction_type\",\n            \"label\",\n            \"received_currency\",\n            \"received_quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"sent_currency\",\n            \"sent_quantity\",\n            \"fee_currency\",\n            \"fee_amount\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"acdcwefew3e1113vcd\",\n              1756721330000,\n              \"buy\",\n              null,\n              \"USDT\",\n              50,\n              75,\n              \"USDT\",\n              6600,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nknee38ni9cd3defeve\",\n              1757930930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              90,\n              \"USDT\",\n              8055,\n              \"USDT\",\n              45,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"hjdj0plsejw3n227890c\",\n              1760522930000,\n              \"buy\",\n              null,\n              \"USDT\",\n              10,\n              88,\n              \"USDT\",\n              7832,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"nrezxcetgf2334jk0333d\",\n              1763201330000,\n              \"sell\",\n              null,\n              null,\n              null,\n              125,\n              \"USDT\",\n              11312.5,\n              \"USDT\",\n              8,\n              \"INR\",\n              25,\n              25\n            ],\n            [\n              \"fwhjceco2trsc344f322e\",\n              1763815154000,\n              \"buy\",\n              null,\n              \"USDT\",\n              40,\n              121,\n              \"USDT\",\n              10708.5,\n              null,\n              null,\n              \"INR\",\n              50,\n              50\n            ],\n            [\n              \"zxc1rtvmk3456hkkve3w\",\n              1764410930000,\n              \"sell\",\n              null,\n              null,\n              null,\n              131,\n              \"USDT\",\n              11790,\n              \"USDT\",\n              30,\n              \"INR\",\n              25,\n              25\n            ]\n          ]\n        },\n        {\n          \"name\": \"spot_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"symbol\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"USDT\",\n              \"INR\",\n              135,\n              135\n            ]\n          ]\n        }\n      ]\n    },\n    {\n      \"name\": \"future_sheet\",\n      \"@entity\": \"sheet\",\n      \"blocks\": [\n        {\n          \"name\": \"future_tradebook_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"id\",\n            \"contract_name\",\n            \"transaction_type\",\n            \"date\",\n            \"quantity\",\n            \"price\",\n            \"price_currency\",\n            \"price_inr\",\n            \"fee_amount\",\n            \"fee_currency\",\n            \"fee_amount_inr\"\n          ],\n          \"rows\": [\n            [\n              \"addf3434mkvefv456h\",\n              \"BTC-USDT\",\n              \"buy\",\n              1756721330000,\n              7,\n              115,\n              \"USDT\",\n              10120,\n              500,\n              \"INR\",\n              500\n            ],\n            [\n              \"fege4343gbgee344tg\",\n              \"BTC-USDT\",\n              \"sell\",\n              1757930930000,\n              4,\n              155,\n              \"USDT\",\n              13795,\n              750,\n              \"INR\",\n              750\n            ],\n            [\n              \"fhtyjrg35n788985gff3\",\n              \"ETH-USDT\",\n              \"buy\",\n              1760522930000,\n              5,\n              125,\n              \"USDT\",\n              11250,\n              1000,\n              \"INR\",\n              1000\n            ],\n            [\n              \"fhtyjrg35n788985gff4\",\n              \"XRP-USDT\",\n              \"buy\",\n              1763201330000,\n              3,\n              105,\n              \"USDT\",\n              9555,\n              1250,\n              \"INR\",\n              1250\n            ],\n            [\n              \"fhtyjrg35n788985gff5\",\n              \"ETH-USDT\",\n              \"sell\",\n              1764410930000,\n              4,\n              100,\n              \"USDT\",\n              9200,\n              1500,\n              \"INR\",\n              1500\n            ]\n          ]\n        },\n        {\n          \"name\": \"future_last_traded_price_table\",\n          \"@entity\": \"table\",\n          \"header\": [\n            \"contract_name\",\n            \"currency\",\n            \"last_traded_price\",\n            \"last_traded_price_inr\"\n          ],\n          \"rows\": [\n            [\n              \"BTC-USDT\",\n              \"INR\",\n              175,\n              175\n            ],\n            [\n              \"ETH-USDT\",\n              \"INR\",\n              130,\n              130\n            ],\n            [\n              \"XRP-USDT\",\n              \"INR\",\n              110,\n              110\n            ]\n          ]\n        }\n      ]\n    }\n  ]\n}",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "auth": {
+                    "type": "noauth"
+                  }
+                },
+                "cookie": [],
+                "status": "OK",
+                "code": 200,
+                "_postman_previewlanguage": "json",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": "{}"
+              }
+            ],
+            "protocolProfileBehavior": {
+              "strictSSL": false,
+              "followRedirects": true
+            }
+          }
+        ]
+      }
 					]
 				},
 				{
